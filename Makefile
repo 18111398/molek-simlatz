@@ -12,13 +12,13 @@ molek-simlatz: main.cpp sim.cpp $(HEADERS)
 molek-traz: main_trace.cpp sim.cpp $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) main_trace.cpp sim.cpp -o $@
 
-libmoleksymlaz.so: moleksymlaz.cpp sim.cpp moleksymlaz.h $(HEADERS)
-	$(CXX) $(CXXFLAGS) -fPIC -shared moleksymlaz.cpp sim.cpp -o $@
+libmoleksimlatz.so: moleksimlatz.cpp sim.cpp moleksimlatz.h $(HEADERS)
+	$(CXX) $(CXXFLAGS) -fPIC -shared moleksimlatz.cpp sim.cpp -o $@
 
-all: molek-simlatz molek-traz libmoleksymlaz.so
+all: molek-simlatz molek-traz libmoleksimlatz.so
 
 clean:
-	rm -f molek-simlatz molek-traz libmoleksymlaz.so
+	rm -f molek-simlatz molek-traz libmoleksimlatz.so
 
 debug: LDFLAGS = -g
 debug: molek-simlatz

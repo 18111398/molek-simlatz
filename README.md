@@ -4,7 +4,7 @@
 
 ### Building
 Build the main program with `make`, or build the stepping debugger with `make molek-traz`.
-Build the C shared library with `make libmoleksymlaz.so`, or build all three with `make all`.
+Build the C shared library with `make libmoleksimlatz.so`, or build all three with `make all`.
 Use `make clean` to remove the generated binaries and library.
 
 Build directly with gcc:

@@ -1,4 +1,4 @@
-#include "moleksymlaz.h"
+#include "moleksimlatz.h"
 #include "sim.hpp"
 
 #include <exception>
@@ -6,15 +6,15 @@
 #include <new>
 #include <string>
 
-struct moleksymlaz {
+struct moleksimlatz {
     std::unique_ptr<sim_state> state;
     std::string error{};
 };
 
 extern "C" {
 
-moleksymlaz* moleksymlaz_create(const char* solution, size_t length) {
-    moleksymlaz* sim = new (std::nothrow) moleksymlaz;
+moleksimlatz* moleksimlatz_create(const char* solution, size_t length) {
+    moleksimlatz* sim = new (std::nothrow) moleksimlatz;
     if (!sim) {
         return nullptr;
     }
@@ -32,11 +32,11 @@ moleksymlaz* moleksymlaz_create(const char* solution, size_t length) {
     return sim;
 }
 
-void moleksymlaz_destroy(moleksymlaz* sim) {
+void moleksimlatz_destroy(moleksimlatz* sim) {
     delete sim;
 }
 
-bool moleksymlaz_simulate(moleksymlaz* sim, uint32_t cycle_limit) {
+bool moleksimlatz_simulate(moleksimlatz* sim, uint32_t cycle_limit) {
     if (!sim) {
         return false;
     }
@@ -61,19 +61,23 @@ bool moleksymlaz_simulate(moleksymlaz* sim, uint32_t cycle_limit) {
     return true;
 }
 
-uint64_t moleksymlaz_get_cycles(const moleksymlaz* sim) {
+uint8_t moleksimlatz_get_puzzle_id(const moleksimlatz* sim) {
+    return sim->state->puzzle_id;
+}
+
+uint64_t moleksimlatz_get_cycles(const moleksimlatz* sim) {
     return sim->state->get_cycles();
 }
 
-uint8_t moleksymlaz_get_modules(const moleksymlaz* sim) {
+uint8_t moleksimlatz_get_modules(const moleksimlatz* sim) {
     return sim->state->metric_parts;
 }
 
-uint8_t moleksymlaz_get_symbols(const moleksymlaz* sim) {
+uint8_t moleksimlatz_get_symbols(const moleksimlatz* sim) {
     return sim->state->metric_instrs;
 }
 
-const char* moleksymlaz_get_error(const moleksymlaz* sim) {
+const char* moleksimlatz_get_error(const moleksimlatz* sim) {
     return sim->error.c_str();
 }
 }

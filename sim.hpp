@@ -37,7 +37,6 @@
 class sim_state {
     const std::array<uint8_t, 6 * 24> instrs;
     const uint8_t instr_len;
-    const uint8_t puzzle_id;
     const uint8_t precursor_count;
     // This is the upper bound, but in most cases there are much fewer. Can we save memory here?
     const std::array<precursor_part, 127> precursors;
@@ -81,6 +80,7 @@ sim_state(const std::array<uint8_t, 6 * 24> instrs,
    atom_buf{empty_board}, pc{0}, outputs{0}, cycles{0} {}
 
 public:
+    const uint8_t puzzle_id;
     const uint8_t metric_parts;
     const uint8_t metric_instrs;
     static sim_state from_solution_file(const char* path);
