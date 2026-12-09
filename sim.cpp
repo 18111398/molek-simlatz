@@ -113,6 +113,8 @@ void sim_state::step() {
         }
     }
 
+    int add_H_event_count = 0;
+    std::array<uint8_t, 6> deferred_add_H_event;
     for (int i = 0; i < emitters_by_phase_count[0]; i++) {
         auto emitter_i = emitters_by_phase[0][i];
         auto emitter = emitters[emitter_i];
@@ -129,9 +131,7 @@ void sim_state::step() {
             constexpr uint8_t opposite_and_mirrored_dir[6] = {2, 1, 0, 5, 4, 3};
             uint8_t opposite = opposite_and_mirrored_dir[emitter.dir];
             emitter_dir_map_debond[pos] |= 0b1000001 << opposite;
-            if (atom_buf[pos].get_Hs() < max_bonds[atom_buf[pos].get_element()]) {
-                atom_buf[pos].add_H_unsafe();
-            }
+            deferred_add_H_event[add_H_event_count++] = pos;
         };
 
         const auto sim_remove_H = [&](uint8_t pos) {
@@ -168,6 +168,13 @@ void sim_state::step() {
             }
             default:
                 std::unreachable();
+        }
+    }
+
+    for (int i = 0; i < add_H_event_count; i++) {
+        uint8_t pos = deferred_add_H_event[i];
+        if (atom_buf[pos].get_Hs() < max_bonds[atom_buf[pos].get_element()]) {
+            atom_buf[pos].add_H_unsafe();
         }
     }
 
